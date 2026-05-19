@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Systematyka Związków Nieorganicznych - Premium Hub</title>
+    <style>
+        /* Nowoczesny Reset i Zmienne Kolorów */
+        :root {
+            --bg-primary: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #16a085;
+            --accent: #e74c3c;
+            --warning: #f1c40f;
+            --dark-blue: #2c3e50;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 10px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Główny Kontener aplikacji */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Nagłówek */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 3px solid var(--primary);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: var(--dark-blue);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Sekcje i Nagłówki */
+        section {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: var(--primary-dark);
+            border-left: 5px solid var(--primary);
+            padding-left: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        h3 {
+            font-size: 15px;
+            color: var(--secondary);
+            margin: 15px 0 8px 0;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Listy stylizowane */
+        ul {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 14.5px;
+        }
+
+        ul li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 18px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* Pełna Responsywność Tabeli (Scrollowanie na telefonach) */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px; /* Gwarantuje czytelność na małych ekranach */
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        th {
+            background-color: var(--dark-blue);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* Bloki Wyróżnień / Wyjątków */
+        .badge-box {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .exception-box {
+            background-color: #fde8e8;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Stylowanie Procedury Krok po Kroku */
+        .step-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .step-num {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+        }
+
+        .chemical-formula {
+            display: block;
+            background: #fff;
+            border: 1px dashed #cbd5e1;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: 8px;
+            overflow-x: auto;
+        }
+
+        /* Sekcja Wideo (Kafelki YouTube) */
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .video-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .video-card h4 {
+            color: var(--dark-blue);
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .video-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            text-align: center;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        /* MEDIA QUERIES - Dopasowanie pod Tablety i Desktopy */
+        @media (min-width: 600px) {
+            body {
+                padding: 30px 20px;
+            }
+            .container {
+                padding: 40px;
+            }
+            header h1 {
+                font-size: 32px;
+            }
+            .video-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 kolumny na dużym ekranie */
+            }
+        }
+
+        /* Stylizacja wydruku */
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; padding: 0; }
+            .video-grid, .exception-box, .badge-box { page-break-inside: avoid; }
+            .video-card { display: none; } /* Nie drukuj kafelków wideo */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Systematyka Związków</h1>
+        <p>Ekspresowy Hub Powtórzeniowy • Klasa 1-4 Technikum</p>
+    </header>
+
+    <!-- Sekcja 1 -->
+    <section>
+        <h2>1. Wzory, Nazewnictwo i Wartościowość</h2>
+        <p>Wzory sumaryczne tworzymy za pomocą <strong>reguły krzyżowej</strong>. Pamiętaj, aby indeksy strukturalne (te małe cyfry na dole) skrócić do najniższych liczb całkowitych.</p>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Klasa związku</th>
+                        <th>Wzór ogólny</th>
+                        <th>Stałe wartościowości</th>
+                        <th>Przykład i nazwa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tlenki</strong></td>
+                        <td>E<sub>x</sub>O<sub>y</sub></td>
+                        <td>Tlen (O) zawsze <strong>II</strong></td>
+                        <td>Al<sub>2</sub>O<sub>3</sub> &ndash; tlenek glinu<br>SO<sub>3</sub> &ndash; tlenek siarki(VI)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wodorki metali</strong></td>
+                        <td>MH<sub>n</sub></td>
+                        <td>Wodór (H) zawsze <strong>I</strong></td>
+                        <td>KH &ndash; wodorek potasu<br>BaH<sub>2</sub> &ndash; wodorek baru</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wodorki niemetali</strong></td>
+                        <td>H<sub>n</sub>E</td>
+                        <td>Wodór (H) zawsze <strong>I</strong></td>
+                        <td>H<sub>2</sub>S &ndash; siarkowodór<br>CH<sub>4</sub> &ndash; metan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wodorotlenki</strong></td>
+                        <td>M(OH)<sub>n</sub></td>
+                        <td>Grupa OH zawsze <strong>I</strong></td>
+                        <td>NaOH &ndash; wodorotlenek sodu<br>Fe(OH)<sub>2</sub> &ndash; wodorotlenek żelaza(II)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kwasy</strong></td>
+                        <td>H<sub>n</sub>R</td>
+                        <td>Wodór (H) zawsze <strong>I</strong></td>
+                        <td>HNO<sub>3</sub> &ndash; kwas azotanowy(V)<br>H<sub>2</sub>CO<sub>3</sub> &ndash; kwas węglowy</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Klasyfikacja Soli</h3>
+        <ul>
+            <li><strong>Sole obojętne:</strong> Standardowe formy (np. K<sub>2</sub>SO<sub>4</sub> - siarczan(VI) potasu).</li>
+            <li><strong>Wodorosole:</strong> Zawierają kwaśne atomy wodoru (np. NaHCO<sub>3</sub> - wodorowęglan sodu).</li>
+            <li><strong>Hydroksosole:</strong> Zawierają zasadowe grupy OH (np. Al(OH)Cl<sub>2</sub> - chlorek hydroksoglinu).</li>
+        </ul>
+    </section>
+
+    <!-- Sekcja 2 -->
+    <section>
+        <h2>2. Charakter Chemiczny Tlenków</h2>
+        <ul>
+            <li><strong>Zasadowy (Metale 1. i 2. grupy):</strong> Reagują z kwasami. Te najsilniejsze (Na<sub>2</sub>O, CaO) reagują z wodą tworząc wodorotlenki.</li>
+            <li><strong>Kwasowy (Niemetale):</strong> Reagują z zasadami, z wodą tworzą kwasy tlenowe (np. CO<sub>2</sub>, SO<sub>3</sub>).</li>
+            <li><strong>Amfoteryczny (Al<sub>2</sub>O<sub>3</sub>, ZnO, CuO):</strong> <strong>Nie reagują z wodą!</strong> Reagują z silnymi kwasami i silnymi zasadami.</li>
+            <li><strong>Obojętny:</strong> Brak jakichkolwiek reakcji. Zapamiętaj: <strong>CO, NO, N<sub>2</sub>O</strong>.</li>
+        </ul>
+    </section>
+
+    <!-- Sekcja 3 -->
+    <section>
+        <h2>3. Moc Kwasów</h2>
+        <div class="badge-box">
+            <strong>Trik dla kwasów tlenowych (H<sub>x</sub>EO<sub>y</sub>):</strong> Odejmij wodory od tlenów (y - x). Wynik &ge; 2 oznacza kwas MOCNY. Wynik &le; 1 oznacza kwas SŁABY.<br>
+            <em>Przykład:</em> H<sub>2</sub>SO<sub>4</sub> (4 - 2 = 2 &rarr; MOCNY) | H<sub>2</sub>CO<sub>3</sub> (3 - 2 = 1 &rarr; SŁABY).
+        </div>
+        <ul>
+            <li><strong>Mocne:</strong> HClO<sub>4</sub>, H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub>, HCl, HBr, HI.</li>
+            <li><strong>Słabe:</strong> H<sub>3</sub>PO<sub>4</sub>, H<sub>2</sub>SO<sub>3</sub>, H<sub>2</sub>CO<sub>3</sub>, H<sub>2</sub>S, HF.</li>
+        </ul>
+    </section>
+
+    <!-- Sekcja 4 -->
+    <section>
+        <h2>4. Uzgadnianie Reakcji Otrzymywania Soli</h2>
+        <p>Postępuj zgodnie z poniższym systemem blokowym, aby poprawnie zbilansować równanie reakcji kwasu z zasadą:</p>
+
+        <div class="step-card">
+            <div class="step-num">Krok 1</div>
+            <div class="step-title">Szkielet reakcji</div>
+            Zapisz substraty i produkty bez współczynników.
+            <span class="chemical-formula">H<sub>3</sub>PO<sub>4</sub> + Ca(OH)<sub>2</sub> &rarr; Ca<sub>?</sub>(PO<sub>4</sub>)<sub>?</sub> + H<sub>2</sub>O</span>
+        </div>
+
+        <div class="step-card">
+            <div class="step-num">Krok 2</div>
+            <div class="step-title">Reguła krzyżowa w soli</div>
+            Ca ma wartościowość II, grupa PO<sub>4</sub> ma wartościowość III.
+            <span class="chemical-formula">Forma soli: Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></span>
+        </div>
+
+        <div class="step-card">
+            <div class="step-num">Krok 3</div>
+            <div class="step-title">Bilans metalu i reszty kwasowej</div>
+            Dopasuj liczby atomów po lewej stronie równania.
+            <span class="chemical-formula">2H<sub>3</sub>PO<sub>4</sub> + 3Ca(OH)<sub>2</sub> &rarr; Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + H<sub>2</sub>O</span>
+        </div>
+
+        <div class="step-card">
+            <div class="step-num">Krok 4</div>
+            <div class="step-title">Uzgadnianie cząsteczek wody</div>
+            Zlicz wodory po lewej (jest 12) i wyrównaj dopisując cyfrę przed H<sub>2</sub>O.
+            <span class="chemical-formula">2H<sub>3</sub>PO<sub>4</sub> + 3Ca(OH)<sub>2</sub> &rarr; Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + 6H<sub>2</sub>O</span>
+        </div>
+    </section>
+
+    <!-- Sekcja 5 -->
+    <section>
+        <h2>5. Właściwości i Podchwytliwe Wyjątki</h2>
+        <ul>
+            <li><strong>Higroskopijność:</strong> NaOH, KOH oraz stężony H<sub>2</sub>SO<sub>4</sub> gwałtownie chłoną wilgoć z otoczenia.</li>
+            <li><strong>Reakcja ksantoproteinowa:</strong> Stężony kwas HNO<sub>3</sub> niszczy białka, barwiąc je na charakterystyczny żółty kolor.</li>
+        </ul>
+        <div class="exception-box">
+            <strong>⚠️ Uwaga na pułapki nauczycieli:</strong><br>
+            • Kwas <strong>HF</strong> jest słaby, mimo że leży z mocnymi chlorowodorami, ale jako jedyny żre szkło!<br>
+            • W nadtlenku wodoru (<strong>H<sub>2</sub>O<sub>2</sub></strong>) tlen ma wyjątkową wartościowość równą <strong>I</strong>.
+        </div>
+    </section>
+
+    <!-- Sekcja Wideo z linkami (Kafelki responsywne) -->
+    <section>
+        <h2>6. Rekomendowane Materiały Wideo (YouTube)</h2>
+        <p>Kliknij w poniższe karty, aby uruchomić powtórzenie wideo skrojone prosto pod Twój test:</p>
+        
+        <div class="video-grid">
+            <a href="https://www.youtube.com/results?search_query=Tomasz+Gwiazda+systematyka+zwiazkow+nieorganicznych" target="_blank" class="video-card">
+                <div>
+                    <h4>Pełna Systematyka Związków</h4>
+                    <p style="font-size: 13px; color: var(--text-muted);">Kompleksowy wykład wprowadzający od podstaw.</p>
+                </div>
+                <div class="video-btn">Oglądaj na YT</div>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=Pan+Belfer+charakter+chemiczny+tlenkow" target="_blank" class="video-card">
+                <div>
+                    <h4>Charakter Chemiczny Tlenków</h4>
+                    <p style="font-size: 13px; color: var(--text-muted);">Jak odróżnić tlenek kwasowy od amfoterycznego.</p>
+                </div>
+                <div class="video-btn">Oglądaj na YT</div>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=Chemia+z+idolem+otrzymywanie+soli" target="_blank" class="video-card">
+                <div>
+                    <h4>Metody Otrzymywania Soli</h4>
+                    <p style="font-size: 13px; color: var(--text-muted);">Równania reakcji i bilansowanie krok po kroku.</p>
+                </div>
+                <div class="video-btn">Oglądaj na YT</div>
+            </a>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
